@@ -4,76 +4,188 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b2d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Liiga Analyzer">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon.svg">
 <title>Liiga Analyzer</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131f32;--panel2:#1a2940;--line:#263750;--muted:#9aabc2;--text:#f4f7fb;--blue:#69a7ff;--green:#57d6a0}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2d 0,#0b1220 420px);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.wrap{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px 100px}
-header{display:flex;align-items:center;gap:12px;padding:22px 2px 18px}.logo{width:46px;height:46px;border-radius:14px;background:#203d62;display:grid;place-items:center;font-size:23px}
-h1{font-size:19px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:1.2px}.pill{margin-left:auto;border:1px solid #31537b;border-radius:20px;padding:6px 10px;color:#a9ceff;font-size:11px}
-.hero{background:linear-gradient(135deg,#1c3d63,#172b47);border:1px solid #315174;border-radius:20px;padding:18px;margin:8px 0 18px}.eyebrow{font-size:11px;color:#b5cce7;letter-spacing:1.3px;text-transform:uppercase}.hero h2{font-size:24px;margin:8px 0 5px}.hero p{margin:0;color:#c1d1e4;font-size:13px;line-height:1.5}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section-head h3{font-size:16px;margin:0}.section-head span{font-size:11px;color:var(--muted)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
-.notice{background:#332b1b;border:1px solid #65512b;color:#f0d7a2;border-radius:12px;padding:11px 12px;font-size:12px;line-height:1.45;margin:12px 0}.ok{background:#153328;border-color:#285a46;color:#a9edcf}
-button,.filebtn{border:1px solid #36577d;background:#203d62;color:#eaf3ff;border-radius:11px;padding:11px 13px;font-size:13px;font-weight:600;display:inline-block}
-.fileline{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel2);padding:11px;border-radius:11px;font-size:12px;margin:8px 0}.fileline input{max-width:155px;font-size:11px;color:var(--muted)}
-.match-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin-bottom:13px}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-weight:650;font-size:15px}.teams div:last-child{text-align:right}.vs{color:#71839c;font-size:11px;font-weight:500}
-.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}.prob{background:var(--panel2);border-radius:10px;padding:9px 5px;text-align:center}.prob b{display:block;font-size:17px}.prob small{color:var(--muted);font-size:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;font-size:20px;margin-top:5px}.stat small{color:var(--muted);font-size:11px}
-.empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}.smallnote{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(12,20,34,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}.nav button{flex:1;max-width:180px;border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:10px;font-size:10px}.nav button strong{display:block;font-size:19px;font-weight:500;margin-bottom:3px}.nav button.active{background:#1b304c;color:#d9eaff}
-.page{display:none}.page.active{display:block}.search{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:11px;color:var(--text);font-size:14px;margin-bottom:10px}
-</style></head>
-<body><div class="wrap">
-<header><div class="logo">🏒</div><div><h1>LIIGA ANALYZER</h1><p>KAUSI 2026–2027</p></div><div class="pill">MALLI 3.0</div></header>
-<section class="hero"><div class="eyebrow">Ennustemalli</div><h2>Liiga, numeroiden kautta.</h2><p>xG 74 % · Maaliperusteinen 22 % · Sarjajakauma 4 %</p></section>
+:root{color-scheme:dark;--bg:#0b1422;--panel:#142238;--panel2:#1b2d46;--line:#263b57;--muted:#9aabc0;--text:#f4f7fb;--blue:#8bbcff;--green:#62d5a5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:680px;margin:auto;padding:env(safe-area-inset-top) 16px 100px}
+header{display:flex;align-items:center;gap:11px;padding:20px 2px 18px}.logo{width:42px;height:42px;border-radius:14px;background:#203d62;display:grid;place-items:center;font-size:22px}
+h1{font-size:18px;margin:0;letter-spacing:.3px}header p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.refresh{margin-left:auto;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 12px;font-size:13px}
+.intro{margin:3px 0 19px}.intro h2{font-size:25px;line-height:1.15;margin:0 0 6px}.intro p{font-size:13px;color:var(--muted);margin:0}
+.datebar{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.datebar h3{font-size:15px;margin:0}.count{font-size:12px;color:var(--muted)}
+.search{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 13px;color:var(--text);font-size:14px;margin:0 0 12px;outline:none}
+.match{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:10px}
+.matchhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin-bottom:14px}
+.status{color:var(--green);font-weight:650;letter-spacing:.3px}
+.teams{display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.teams .away{text-align:right}.vs{text-align:center;color:#71849e;font-size:10px;font-weight:500}
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px}
+.prob{background:var(--panel2);border-radius:11px;padding:10px 5px;text-align:center}
+.prob b{display:block;font-size:19px;letter-spacing:-.4px}.prob small{display:block;color:var(--muted);font-size:10px;margin-top:3px;letter-spacing:.5px}
+.bar{height:5px;border-radius:8px;background:#263a54;display:flex;overflow:hidden;margin-top:12px}.bar span:nth-child(1){background:#77b5ff}.bar span:nth-child(2){background:#8998ad}.bar span:nth-child(3){background:#65d5a4}
+.empty{padding:24px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.note{font-size:11px;color:var(--muted);text-align:center;margin:14px 0}
+.page{display:none}.page.active{display:block}
+.teamrow{display:flex;justify-content:space-between;padding:14px 3px;border-bottom:1px solid var(--line);font-size:14px}.teamrow:last-child{border:0}
+.tools{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
+.tools p{font-size:12px;color:var(--muted);line-height:1.5}.tools input{width:100%;color:var(--muted);font-size:12px;margin:7px 0 12px}
+.tools button{background:#24466e;color:white;border:0;border-radius:11px;padding:11px 14px;font-weight:650}
+.modelbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0}
+.modelbox input[type=range]{width:100%;accent-color:#8bbcff;margin:18px 0 12px}
+.modeltop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modelvalue{font-size:27px;font-weight:750;color:var(--blue);font-variant-numeric:tabular-nums}
+.weights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.weight{background:var(--panel2);padding:11px 7px;border-radius:12px;text-align:center}
+.weight b{display:block;font-size:18px}.weight small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.modelhint{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 0 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(11,20,34,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}
+.nav button{flex:1;max-width:220px;border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:11px;font-size:11px}
+.nav button strong{display:block;font-size:19px;font-weight:500;margin-bottom:3px}.nav button.active{background:#1b304c;color:#e5f1ff}
+@media(min-width:600px){.match{padding:18px}.teams{font-size:17px}.prob b{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="logo">🏒</div>
+ <div><h1>LIIGA ANALYZER</h1><p>KAUSI 2026–2027</p></div>
+ <button class="refresh" id="refreshBtn">↻ Päivitä</button>
+</header>
+<section class="intro">
+ <h2>Otteluennusteet</h2>
+ <p>Todennäköisyydet yhdellä silmäyksellä.</p>
+</section>
 <main>
 <section id="matches" class="page active">
-<div class="section-head"><h3>Otteluennusteet</h3><span id="forecastCount">Ei ladattua dataa</span></div>
-<div class="notice" id="status">Lataa yhdistetty liiga_analyzer_data.json-tiedosto. Sovellus säilyttää ladatut tiedot tässä laitteessa.</div>
-<input class="search" id="filter" placeholder="Hae joukkuetta…" aria-label="Hae joukkuetta">
-<div id="forecastList"><div class="card empty">Ennusteet ilmestyvät tähän, kun datapaketti on tuotu.</div></div>
-<div class="section-head"><h3>Tuo datapaketti</h3><span>JSON</span></div>
-<div class="card">
-<label class="fileline"><span>Valitse datatiedosto</span><input id="bundleFile" type="file" accept=".json,application/json"></label>
-<button id="loadBtn">Tuo tiedot sovellukseen</button>
-<button id="clearBtn" style="margin-left:6px;background:#422b35;border-color:#70404d">Tyhjennä tallennetut tiedot</button>
-<p class="smallnote">Valitse Scriptablesta luotu liiga_analyzer_data.json Tiedostot-sovelluksesta. Tiedot tallennetaan tämän sovelluksen selaintallennukseen.</p>
-</div>
+ <div class="datebar"><h3>Ottelut</h3><span class="count" id="forecastCount">Ladataan…</span></div>
+ <input class="search" id="filter" placeholder="Hae joukkuetta" aria-label="Hae joukkuetta">
+ <div id="forecastList"><div class="empty">Haetaan ennusteita…</div></div>
+ <p class="note" id="status">Ennustedata päivittyy, kun uusi aineisto on saatavilla.</p>
 </section>
-<section id="teams" class="page"><div class="section-head"><h3>Joukkueet</h3><span id="teamCount">Ei tietoja</span></div><div id="teamList" class="card empty">Joukkueiden nimet näkyvät datan lataamisen jälkeen.</div></section>
-<section id="history" class="page"><div class="section-head"><h3>Ennustehistoria</h3><span>Walk-forward</span></div><div id="historyInfo" class="card empty">Yhteenveto näkyy datan lataamisen jälkeen.</div></section>
-<section id="settings" class="page"><div class="section-head"><h3>Asetukset</h3><span>Kiinteä malli</span></div><div class="stats"><div class="stat"><small>xG</small><b>74 %</b></div><div class="stat"><small>Maaliperusteinen</small><b>22 %</b></div><div class="stat"><small>Sarjajakauma</small><b>4 %</b></div><div class="stat"><small>Kausi</small><b>2026–27</b></div></div><p class="smallnote">Painotuksia ei muuteta. Sovellus säilyttää tuodut tiedot tällä laitteella. Päivitys pelattujen otteluiden mukaan lisätään seuraavassa vaiheessa.</p><div class="card"><div id="lastSaved" class="smallnote">Tallennustietoa ei vielä ole.</div></div></section>
-</main></div>
-<nav class="nav"><button class="active" data-page="matches"><strong>🏒</strong>Ottelut</button><button data-page="teams"><strong>📊</strong>Joukkueet</button><button data-page="history"><strong>📈</strong>Historia</button><button data-page="settings"><strong>⚙️</strong>Asetukset</button></nav>
+<section id="teams" class="page">
+ <div class="datebar"><h3>Joukkueet</h3><span class="count" id="teamCount"></span></div>
+ <div class="match" id="teamList"><div class="empty">Joukkueita ei vielä löydy.</div></div>
+</section>
+<section id="model" class="page">
+ <div class="datebar"><h3>Ennustemalli</h3><span class="count">Säädä painotusta</span></div>
+ <div class="modelbox">
+  <div class="modeltop"><strong>Satunnaisuuden määrä</strong><span class="modelvalue" id="randomValue">4 %</span></div>
+  <input id="randomSlider" type="range" min="0" max="49" step="1" value="4" aria-label="Satunnaisuuden määrä">
+  <div class="weights">
+   <div class="weight"><b id="xgWeight">74,0 %</b><small>xG</small></div>
+   <div class="weight"><b id="goalWeight">22,0 %</b><small>Maaliperusteinen</small></div>
+   <div class="weight"><b id="randomWeight">4,0 %</b><small>Sarjajakauma</small></div>
+  </div>
+  <p class="modelhint">Muutos vaikuttaa heti kaikkiin otteluennusteisiin. xG:n ja maaliperusteisen mallin keskinäinen suhde säilyy ennallaan.</p>
+ </div>
+</section>
+<section id="update" class="page">
+ <div class="datebar"><h3>Päivitä aineisto</h3></div>
+ <div class="tools">
+  <strong>Valitse datapaketti</strong>
+  <p>Voit tuoda uuden liiga_analyzer_data.json-tiedoston, jos haluat päivittää aineiston käsin.</p>
+  <input id="bundleFile" type="file" accept=".json,application/json">
+  <button id="loadBtn">Tuo datapaketti</button>
+  <p id="updateStatus">Tallennetut ennusteet säilyvät tässä laitteessa.</p>
+ </div>
+</section>
+</main>
+</div>
+<nav class="nav">
+ <button class="active" data-page="matches"><strong>🏒</strong>Ottelut</button>
+ <button data-page="teams"><strong>📊</strong>Joukkueet</button>
+ <button data-page="model"><strong>⚙️</strong>Malli</button>
+ <button data-page="update"><strong>↻</strong>Päivitä</button>
+</nav>
 <script>
-let db={pred:null,schedule:null,xg:null};
 const $=id=>document.getElementById(id);
-const DB_NAME='LiigaAnalyzerStore';
-function openStore(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
-async function saveBundle(bundle){const d=await openStore();await new Promise((resolve,reject)=>{const t=d.transaction('data','readwrite');t.objectStore('data').put(bundle,'bundle');t.oncomplete=resolve;t.onerror=()=>reject(t.error);});d.close();}
-async function readBundle(){const d=await openStore();const value=await new Promise((resolve,reject)=>{const r=d.transaction('data').objectStore('data').get('bundle');r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});d.close();return value;}
-async function clearBundle(){const d=await openStore();await new Promise((resolve,reject)=>{const t=d.transaction('data','readwrite');t.objectStore('data').clear();t.oncomplete=resolve;t.onerror=()=>reject(t.error);});d.close();}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));}));
-function pct(x){const n=Number(x);return Number.isFinite(n)?(n*100).toFixed(1)+'%':'—'}
-function dateFmt(v){if(!v)return 'Päivä ei tiedossa';let d=new Date(v);return isNaN(d)?'Päivä ei tiedossa':new Intl.DateTimeFormat('fi-FI',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}).format(d)}
-function render(){
- const arr=db.pred?.ennusteet||[];const q=$('filter').value.trim().toLocaleLowerCase('fi');
- const rows=arr.filter(e=>(String(e.koti||'')+' '+String(e.vieras||'')).toLocaleLowerCase('fi').includes(q));
- $('forecastCount').textContent=arr.length?arr.length+' ennustetta':'Ei dataa';
- $('forecastList').innerHTML=rows.length?rows.slice().sort((a,b)=>new Date(a.start||0)-new Date(b.start||0)).map(e=>{let p=e.yhdistelma||{};return `<article class="card"><div class="match-top"><span>${dateFmt(e.start)}</span><span>${e.tulos?'TULOS: '+String(e.tulos).toUpperCase():'ENNUSTE'}</span></div><div class="teams"><div>${e.koti||'Koti'}</div><div class="vs">VS</div><div>${e.vieras||'Vieras'}</div></div><div class="probs"><div class="prob"><b>${pct(p.kotiVarsinainen)}</b><small>KOTI</small></div><div class="prob"><b>${pct(p.tasapeli)}</b><small>TASAPELI</small></div><div class="prob"><b>${pct(p.vierasVarsinainen)}</b><small>VIERAS</small></div></div><div class="smallnote">Otteluvoitto: koti ${pct(p.kotiOttelu)} · vieras ${pct(p.vierasOttelu)}</div></article>`}).join(''):'<div class="card empty">Ei hakua vastaavia ennusteita.</div>';
- if(db.schedule){let teams=new Set();db.schedule.forEach(g=>{if(g.homeTeamName)teams.add(g.homeTeamName);if(g.awayTeamName)teams.add(g.awayTeamName)});$('teamCount').textContent=teams.size+' joukkuetta';$('teamList').innerHTML=[...teams].sort().map(t=>`<div class="fileline">${t}</div>`).join('')||'Joukkueita ei löytynyt.'}
- if(db.pred){let a=db.pred.arviointi||{};$('historyInfo').innerHTML=`<div class="stats"><div class="stat"><small>Ennustettuja otteluita</small><b>${db.pred.aineisto?.ennustettujaOtteluita??arr.length}</b></div><div class="stat"><small>Yhdistelmän osumatarkkuus</small><b>${a.yhdistelma?.tarkkuusProsenttia??'—'}%</b></div><div class="stat"><small>Brier</small><b>${a.yhdistelma?.brier??'—'}</b></div><div class="stat"><small>xG-otteluita</small><b>${db.pred.aineisto?.kelvollisiaXGOtteluita??'—'}</b></div></div>`}
+let db={pred:null,schedule:[],xg:[]};
+const STORE='liigaAnalyzerDataV1';
+const RANDOM_STORE='liigaAnalyzerRandomnessV1';
+let randomness=Math.max(0,Math.min(49,Number(localStorage.getItem(RANDOM_STORE)??4)));
+function weights(){const rest=100-randomness;return{xg:rest*74/96,goal:rest*22/96,random:randomness}}
+function pct(v){let n=Number(v);if(!Number.isFinite(n))return '–';return (n*100).toFixed(0)+' %'}
+function mixed(e){
+ const x=e.xG||{},g=e.maaliperusteinen||{},s=e.sarjajakauma||{},w=weights();
+ const keys=['kotiVarsinainen','tasapeli','vierasVarsinainen'];
+ if(!keys.every(k=>Number.isFinite(Number(x[k]))&&Number.isFinite(Number(g[k]))&&Number.isFinite(Number(s[k]))))return e.yhdistelma||{};
+ const out={};
+ keys.forEach(k=>out[k]=(Number(x[k])*w.xg+Number(g[k])*w.goal+Number(s[k])*w.random)/100);
+ return out;
 }
+function updateModelUI(){
+ const w=weights();
+ $('randomSlider').value=String(randomness);
+ $('randomValue').textContent=randomness+' %';
+ $('xgWeight').textContent=w.xg.toFixed(1).replace('.',',')+' %';
+ $('goalWeight').textContent=w.goal.toFixed(1).replace('.',',')+' %';
+ $('randomWeight').textContent=w.random.toFixed(1).replace('.',',')+' %';
+}
+function dateFmt(v){if(!v)return 'Aika ei tiedossa';let d=new Date(v);return isNaN(d)?'Aika ei tiedossa':new Intl.DateTimeFormat('fi-FI',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}).format(d)}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setBundle(bundle){
+ if(!bundle?.ennusteet?.ennusteet||!Array.isArray(bundle.otteluohjelma)||!Array.isArray(bundle.xg))throw new Error('Datapaketin rakenne ei ole oikea.');
+ db={pred:bundle.ennusteet,schedule:bundle.otteluohjelma,xg:bundle.xg};
+ try{localStorage.setItem(STORE,JSON.stringify(bundle))}catch(e){}
+ render();
+}
+function render(){
+ const arr=db.pred?.ennusteet||[],q=$('filter').value.trim().toLocaleLowerCase('fi');
+ const rows=arr.filter(e=>(String(e.koti||'')+' '+String(e.vieras||'')).toLocaleLowerCase('fi').includes(q));
+ $('forecastCount').textContent=arr.length?`${rows.length} / ${arr.length}`:'Ei ennusteita';
+ rows.sort((a,b)=>new Date(a.start||0)-new Date(b.start||0));
+ $('forecastList').innerHTML=rows.length?rows.map(e=>{
+  const p=mixed(e),h=Number(p.kotiVarsinainen)||0,t=Number(p.tasapeli)||0,a=Number(p.vierasVarsinainen)||0;
+  return `<article class="match">
+   <div class="matchhead"><span>${safe(dateFmt(e.start))}</span><span class="status">${e.tulos?'TULOS':'ENNUSTE'}</span></div>
+   <div class="teams"><div>${safe(e.koti||'Koti')}</div><div class="vs">VS</div><div class="away">${safe(e.vieras||'Vieras')}</div></div>
+   <div class="probs">
+    <div class="prob"><b>${pct(p.kotiVarsinainen)}</b><small>KOTI</small></div>
+    <div class="prob"><b>${pct(p.tasapeli)}</b><small>TASAPELI</small></div>
+    <div class="prob"><b>${pct(p.vierasVarsinainen)}</b><small>VIERAS</small></div>
+   </div>
+   <div class="bar"><span style="width:${Math.max(0,h*100)}%"></span><span style="width:${Math.max(0,t*100)}%"></span><span style="width:${Math.max(0,a*100)}%"></span></div>
+  </article>`;
+ }).join(''):'<div class="empty">Ei otteluita tällä haulla.</div>';
+ const names=new Set();
+ db.schedule.forEach(g=>{if(g.homeTeamName)names.add(g.homeTeamName);if(g.awayTeamName)names.add(g.awayTeamName)});
+ $('teamCount').textContent=names.size?`${names.size} joukkuetta`:'';
+ $('teamList').innerHTML=names.size?[...names].sort((a,b)=>a.localeCompare(b,'fi')).map(n=>`<div class="teamrow">${safe(n)}</div>`).join(''):'<div class="empty">Joukkueita ei vielä löydy.</div>';
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));
+}));
 $('filter').addEventListener('input',render);
-$('loadBtn').addEventListener('click',async()=>{try{const file=$('bundleFile').files[0];if(!file)throw new Error('Valitse JSON-datatiedosto.');const bundle=JSON.parse(await file.text());if(!Array.isArray(bundle?.ennusteet?.ennusteet)||!Array.isArray(bundle.otteluohjelma)||!Array.isArray(bundle.xg))throw new Error('Datapaketin rakenne ei vastaa odotettua rakennetta.');await saveBundle(bundle);await applyBundle(bundle,'Tiedot tuotu ja tallennettu tähän laitteeseen.');}catch(e){$('status').className='notice';$('status').textContent='Lataus ei onnistunut: '+e.message;}});
-async function applyBundle(bundle,message){db={pred:bundle.ennusteet,schedule:bundle.otteluohjelma,xg:bundle.xg};$('status').className='notice ok';$('status').textContent=`${message} ${db.pred.ennusteet.length} ennustetta · ${db.schedule.length} otteluohjelman tietuetta · ${db.xg.length} xG-tietuetta.`;$('lastSaved').textContent='Datapaketti on tallennettu tähän laitteeseen.';render();}
-$('clearBtn').addEventListener('click',async()=>{if(!confirm('Poistetaanko sovellukseen tallennetut tiedot?'))return;await clearBundle();db={pred:null,schedule:null,xg:null};$('status').className='notice';$('status').textContent='Tallennetut tiedot tyhjennettiin.';$('lastSaved').textContent='Tallennustietoa ei vielä ole.';render();});
-(async()=>{try{const b=await readBundle();if(b)await applyBundle(b,'Aiemmin tallennetut tiedot palautettiin.');else render();}catch(e){$('status').textContent='Paikallista tallennusta ei voitu avata: '+e.message;}})();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
-</script></body></html>
+$('randomSlider').addEventListener('input',e=>{
+ randomness=Math.max(0,Math.min(49,Number(e.target.value)||0));
+ try{localStorage.setItem(RANDOM_STORE,String(randomness))}catch(err){}
+ updateModelUI();
+ render();
+});
+async function fetchBundle(){
+ $('status').textContent='Päivitetään ennustedataa…';
+ try{
+  const r=await fetch('./liiga_analyzer_data.json?ts='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('Datapakettia ei löytynyt palvelimelta.');
+  const bundle=await r.json();setBundle(bundle);
+  $('status').textContent='Aineisto päivitetty.';
+  $('updateStatus').textContent='Aineisto on päivitetty palvelimelta.';
+ }catch(e){
+  if(!db.pred)$('status').textContent='Ennustedata ei latautunut. Tuo datapaketti Päivitä-välilehdeltä.';
+ }
+}
+$('refreshBtn').addEventListener('click',fetchBundle);
+$('loadBtn').addEventListener('click',async()=>{
+ try{const f=$('bundleFile').files[0];if(!f)throw new Error('Valitse ensin JSON-tiedosto.');
+  setBundle(JSON.parse(await f.text()));
+  $('updateStatus').textContent='Datapaketti tuotu ja tallennettu tähän laitteeseen.';
+  $('status').textContent='Ennustedata päivitetty.';
+ }catch(e){$('updateStatus').textContent=e.message}
+});
+updateModelUI();
+try{const saved=localStorage.getItem(STORE);if(saved)setBundle(JSON.parse(saved));}catch(e){}
+fetchBundle();
+</script>
+</body></html>
