@@ -1,0 +1,20 @@
+LIIGA ANALYZER – iPhone PWA -paketti
+
+Sisältö:
+- index.html: sovellus
+- manifest.webmanifest: kotivalikkoasennuksen asetukset
+- service-worker.js: sovelluksen käyttöliittymän välimuisti
+- icon.svg: sovelluskuvake
+
+Käyttöönotto:
+1. Pura ZIP-tiedosto.
+2. Julkaise KAIKKI neljä tiedostoa samassa kansiossa HTTPS-verkkopalvelussa (esim. GitHub Pages).
+3. Avaa julkaistu HTTPS-osoite iPhonen Safarissa.
+4. Valitse Jaa -> Lisää Koti-valikkoon.
+
+Datapaketti:
+Sovellus odottaa tiedostoa liiga_analyzer_data.json muodossa:
+{ "ennusteet": { "ennusteet": [] }, "otteluohjelma": [], "xg": [] }
+
+Huom:
+Tämä versio tallentaa tuodun datapaketin iPhonen selaintallennukseen ja toimii offline-käyttöliittymänä ensimmäisen latauksen jälkeen. Se EI vielä hae Liigan otteludataa automaattisesti. Automaattinen päivitys liitetään seuraavassa kehitysvaiheessa, kun datalähteen rajapinta on varmistettu.
