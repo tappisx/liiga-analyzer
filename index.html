@@ -60,8 +60,8 @@ h1{font-size:18px;margin:0;letter-spacing:.3px}header p{margin:3px 0 0;color:var
 <section id="matches" class="page active">
  <div class="datebar"><h3>Ottelut</h3><span class="count" id="forecastCount">Ladataan…</span></div>
  <input class="search" id="filter" placeholder="Hae joukkuetta" aria-label="Hae joukkuetta">
- <div id="forecastList"><div class="empty">Haetaan ennusteita…</div></div>
- <p class="note" id="status">Ennustedata päivittyy, kun uusi aineisto on saatavilla.</p>
+ <div id="forecastList"><div class="empty">Haetaan otteluita…</div></div>
+ <p class="note" id="status">Otteluohjelma ja ennustedata päivittyvät, kun uusi aineisto on saatavilla.</p>
 </section>
 <section id="teams" class="page">
  <div class="datebar"><h3>Joukkueet</h3><span class="count" id="teamCount"></span></div>
@@ -77,7 +77,7 @@ h1{font-size:18px;margin:0;letter-spacing:.3px}header p{margin:3px 0 0;color:var
    <div class="weight"><b id="goalWeight">22,0 %</b><small>Maaliperusteinen</small></div>
    <div class="weight"><b id="randomWeight">4,0 %</b><small>Sarjajakauma</small></div>
   </div>
-  <p class="modelhint">Muutos vaikuttaa heti kaikkiin otteluennusteisiin. xG:n ja maaliperusteisen mallin keskinäinen suhde säilyy ennallaan.</p>
+  <p class="modelhint">Muutos vaikuttaa heti niihin otteluihin, joille ennuste on laskettu. xG:n ja maaliperusteisen mallin keskinäinen suhde säilyy ennallaan.</p>
  </div>
 </section>
 <section id="update" class="page">
@@ -87,16 +87,16 @@ h1{font-size:18px;margin:0;letter-spacing:.3px}header p{margin:3px 0 0;color:var
   <p>Voit tuoda uuden liiga_analyzer_data.json-tiedoston, jos haluat päivittää aineiston käsin.</p>
   <input id="bundleFile" type="file" accept=".json,application/json">
   <button id="loadBtn">Tuo datapaketti</button>
-  <p id="updateStatus">Tallennetut ennusteet säilyvät tässä laitteessa.</p>
+  <p id="updateStatus">Tallennetut tiedot säilyvät tässä laitteessa.</p>
  </div>
 </section>
 </main>
 </div>
 <nav class="nav">
- <button class="active" data-page="matches"><strong>🏒</strong>Ottelut</button>
- <button data-page="teams"><strong>📊</strong>Joukkueet</button>
- <button data-page="model"><strong>⚙️</strong>Malli</button>
- <button data-page="update"><strong>↻</strong>Päivitä</button>
+<button class="active" data-page="matches"><strong>🏒</strong>Ottelut</button>
+<button data-page="teams"><strong>📊</strong>Joukkueet</button>
+<button data-page="model"><strong>⚙️</strong>Malli</button>
+<button data-page="update"><strong>↻</strong>Päivitä</button>
 </nav>
 <script>
 const $=id=>document.getElementById(id);
@@ -131,23 +131,36 @@ function setBundle(bundle){
  render();
 }
 function render(){
- const arr=db.pred?.ennusteet||[],q=$('filter').value.trim().toLocaleLowerCase('fi');
- const rows=arr.filter(e=>(String(e.koti||'')+' '+String(e.vieras||'')).toLocaleLowerCase('fi').includes(q));
- $('forecastCount').textContent=arr.length?`${rows.length} / ${arr.length}`:'Ei ennusteita';
- rows.sort((a,b)=>new Date(a.start||0)-new Date(b.start||0));
- $('forecastList').innerHTML=rows.length?rows.map(e=>{
-  const p=mixed(e),h=Number(p.kotiVarsinainen)||0,t=Number(p.tasapeli)||0,a=Number(p.vierasVarsinainen)||0;
-  return `<article class="match">
-   <div class="matchhead"><span>${safe(dateFmt(e.start))}</span><span class="status">${e.tulos?'TULOS':'ENNUSTE'}</span></div>
-   <div class="teams"><div>${safe(e.koti||'Koti')}</div><div class="vs">VS</div><div class="away">${safe(e.vieras||'Vieras')}</div></div>
+ const predictions=db.pred?.ennusteet||[];
+ const byId=new Map(predictions.map(e=>[String(e.gameId),e]));
+ const q=$('filter').value.trim().toLocaleLowerCase('fi');
+ const rows=db.schedule.map(g=>({g,e:byId.get(String(g.id))}))
+  .filter(({g})=>(String(g.homeTeamName||'')+' '+String(g.awayTeamName||'')).toLocaleLowerCase('fi').includes(q))
+  .sort((a,b)=>new Date(a.g.start||0)-new Date(b.g.start||0));
+ const forecasted=rows.filter(x=>x.e).length;
+ $('forecastCount').textContent=`${rows.length} ottelua · ${forecasted} ennustetta`;
+ $('forecastList').innerHTML=rows.length?rows.map(({g,e})=>{
+  const played=g.ended===true;
+  const p=e?mixed(e):null;
+  const h=p?Number(p.kotiVarsinainen)||0:0;
+  const t=p?Number(p.tasapeli)||0:0;
+  const a=p?Number(p.vierasVarsinainen)||0:0;
+  const score=played&&g.homeTeamGoals!=null&&g.awayTeamGoals!=null
+   ?`<p class="note">Lopputulos: ${safe(g.homeTeamGoals)}–${safe(g.awayTeamGoals)}</p>`:'';
+  const forecast=p?`
    <div class="probs">
     <div class="prob"><b>${pct(p.kotiVarsinainen)}</b><small>KOTI</small></div>
     <div class="prob"><b>${pct(p.tasapeli)}</b><small>TASAPELI</small></div>
     <div class="prob"><b>${pct(p.vierasVarsinainen)}</b><small>VIERAS</small></div>
    </div>
-   <div class="bar"><span style="width:${Math.max(0,h*100)}%"></span><span style="width:${Math.max(0,t*100)}%"></span><span style="width:${Math.max(0,a*100)}%"></span></div>
+   <div class="bar"><span style="width:${Math.max(0,h*100)}%"></span><span style="width:${Math.max(0,t*100)}%"></span><span style="width:${Math.max(0,a*100)}%"></span></div>`:
+   '<p class="note">Ennustetta ei ole tässä datapaketissa.</p>';
+  return `<article class="match">
+   <div class="matchhead"><span>${safe(dateFmt(g.start))}</span><span class="status">${played?'PELATTU':e?'ENNUSTE':'TULEVA'}</span></div>
+   <div class="teams"><div>${safe(g.homeTeamName||'Koti')}</div><div class="vs">VS</div><div class="away">${safe(g.awayTeamName||'Vieras')}</div></div>
+   ${score}${forecast}
   </article>`;
- }).join(''):'<div class="empty">Ei otteluita tällä haulla.</div>';
+ }).join(''):'<div class="empty">Otteluita ei löytynyt.</div>';
  const names=new Set();
  db.schedule.forEach(g=>{if(g.homeTeamName)names.add(g.homeTeamName);if(g.awayTeamName)names.add(g.awayTeamName)});
  $('teamCount').textContent=names.size?`${names.size} joukkuetta`:'';
@@ -161,31 +174,33 @@ $('filter').addEventListener('input',render);
 $('randomSlider').addEventListener('input',e=>{
  randomness=Math.max(0,Math.min(49,Number(e.target.value)||0));
  try{localStorage.setItem(RANDOM_STORE,String(randomness))}catch(err){}
- updateModelUI();
- render();
+ updateModelUI();render();
 });
 async function fetchBundle(){
- $('status').textContent='Päivitetään ennustedataa…';
+ $('status').textContent='Päivitetään otteluohjelmaa ja ennustedataa…';
  try{
   const r=await fetch('./liiga_analyzer_data.json?ts='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error('Datapakettia ei löytynyt palvelimelta.');
   const bundle=await r.json();setBundle(bundle);
-  $('status').textContent='Aineisto päivitetty.';
+  $('status').textContent='Otteluohjelma ja aineisto päivitetty.';
   $('updateStatus').textContent='Aineisto on päivitetty palvelimelta.';
  }catch(e){
-  if(!db.pred)$('status').textContent='Ennustedata ei latautunut. Tuo datapaketti Päivitä-välilehdeltä.';
+  if(!db.pred)$('status').textContent='Aineisto ei latautunut. Tuo datapaketti Päivitä-välilehdeltä.';
  }
 }
 $('refreshBtn').addEventListener('click',fetchBundle);
 $('loadBtn').addEventListener('click',async()=>{
- try{const f=$('bundleFile').files[0];if(!f)throw new Error('Valitse ensin JSON-tiedosto.');
+ try{
+  const f=$('bundleFile').files[0];
+  if(!f)throw new Error('Valitse ensin JSON-tiedosto.');
   setBundle(JSON.parse(await f.text()));
   $('updateStatus').textContent='Datapaketti tuotu ja tallennettu tähän laitteeseen.';
-  $('status').textContent='Ennustedata päivitetty.';
+  $('status').textContent='Otteluohjelma päivitetty.';
  }catch(e){$('updateStatus').textContent=e.message}
 });
 updateModelUI();
 try{const saved=localStorage.getItem(STORE);if(saved)setBundle(JSON.parse(saved));}catch(e){}
 fetchBundle();
 </script>
-</body></html>
+</body>
+</html>
